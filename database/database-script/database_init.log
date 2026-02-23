@@ -1,0 +1,11 @@
+2025-03-29 18:49:46,925 - INFO - Variables d'environnement chargées depuis .env
+2025-03-29 18:49:46,926 - INFO - Démarrage de l'initialisation de la base de données
+2025-03-29 18:49:46,926 - INFO - Création de la base de données à ..\data\models_database.db
+2025-03-29 18:49:46,941 - INFO - Structure de la base de données créée avec succès
+2025-03-29 18:49:46,943 - INFO - Utilisateur administrateur admin@example.com créé avec succès
+2025-03-29 18:49:46,943 - INFO - Table USER: 1 enregistrements
+2025-03-29 18:49:46,943 - INFO - Table MODEL: 0 enregistrements
+2025-03-29 18:49:46,943 - INFO - Table ACTION: 0 enregistrements
+2025-03-29 18:49:46,945 - INFO - Table APPARTENIR: 0 enregistrements
+2025-03-29 18:49:46,945 - INFO - Table DECLENCHER: 0 enregistrements
+2025-03-29 18:49:46,945 - INFO - Initialisation de la base de données terminée avec succès

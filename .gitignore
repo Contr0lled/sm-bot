@@ -1,0 +1,12 @@
+comm-json/
+notebook/
+proxies.txt
+request/debug-request/
+request/comptes.txt
+request/user-cookies
+comment/comptes.txt
+comm-folder-V/user-cookies
+*.db
+__pycache__/
+*.pyc
+debug-request/
