@@ -9,6 +9,26 @@ import base64
 import json
 from datetime import datetime
 
+# URL de rotation d'IP proxy 4G
+ROTATION_URL = "https://panel.rawproxy.io/api/v1/rotate-by-token/d9b9cedb-11e8-46e7-96ab-e773fd0d8f42"
+
+def rotate_proxy_ip():
+    """Appelle l'URL de rotation pour obtenir une nouvelle IP 4G"""
+    try:
+        response = requests.get(ROTATION_URL, timeout=10)
+        data = response.json()
+        if data.get("message", {}).get("result") == "success":
+            print("[ROTATION] Nouvelle IP obtenue avec succès")
+            time.sleep(5)  # Attendre que la nouvelle IP soit active
+            return True
+        else:
+            msg = data.get("message", {}).get("message", "inconnu")
+            print(f"[ROTATION] Avertissement: {msg}")
+            return False
+    except Exception as e:
+        print(f"[ROTATION] Erreur: {e}")
+        return False
+
 # Fonction pour lire les comptes depuis un fichier
 def load_accounts(filename):
     with open(filename, 'r') as file:
@@ -299,6 +319,10 @@ def main():
         
         # Réinitialiser le flag pour le prochain compte
         skip_next_delay = False
+
+        # Rotation d'IP proxy 4G avant chaque compte
+        print(f"[ROTATION] Rotation de l'IP proxy avant le compte {i+1}...")
+        rotate_proxy_ip()
             
         proxy_index = 0
         cookies = None  # Initialiser les cookies
